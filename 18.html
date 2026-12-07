@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Phill Code Love Calculator ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:linear-gradient(135deg,#fda4af,#f472b6,#c084fc); min-height:100vh; text-align:center; color:#111; }
+header { padding:40px 15px 20px; color:white; }
+header h1 { font-size:38px; }
+header p { margin-top:8px; }
+section { max-width:600px; margin:20px auto; padding:0 12px 30px; }
+.card { background:white; padding:25px; border-radius:25px; margin-bottom:15px; box-shadow:0 5px 20px rgba(0,0,0,0.2); }
+input { width:100%; padding:14px; margin:8px 0; border-radius:15px; border:2px solid #fda4af; font-size:17px; text-align:center; font-weight:bold; }
+button.main { width:100%; background:#e11d48; color:white; padding:15px; border:none; border-radius:15px; font-size:19px; font-weight:bold; cursor:pointer; margin-top:10px; }
+#result { display:none; }
+#percent { font-size:70px; font-weight:bold; color:#e11d48; }
+#barWrap { background:#ffe4e6; height:20px; border-radius:20px; overflow:hidden; margin:15px 0; }
+#bar { height:100%; background:linear-gradient(90deg,#f43f5e,#ec4899); width:0%; transition:1s; }
+#message { font-size:19px; font-weight:bold; margin:10px 0; }
+.hearts { font-size:30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💘 Phill Code Love Calculator 💘</h1>
+  <p>Find out if you and your crush are meant to be!</p>
+  <p>Made in Homa Bay with Love ❤️🇰🇪</p>
+</header>
+
+<section>
+  <div class="card">
+    <h2>💑 Type Your Names</h2>
+    <input type="text" id="name1" placeholder="Your Name e.g Phill Code ❤️">
+    <div style="font-size:28px;">💘</div>
+    <input type="text" id="name2" placeholder="Crush Name e.g Achieng ❤️">
+    <button class="main" onclick="calculateLove()">Calculate Love 💕</button>
+    <p style="margin-top:10px; color:#666; font-size:13px;">100% Just For Fun! Don't cry if it's low 😂</p>
+  </div>
+
+  <div class="card" id="result">
+    <div class="hearts">💖💘💖</div>
+    <h2 id="coupleNames">Phill ❤️ Achieng</h2>
+    <div id="percent">0%</div>
+    <div id="barWrap"><div id="bar"></div></div>
+    <div id="message"></div>
+    <div id="advice" style="color:#666; margin-top:8px;"></div>
+    <br>
+    <button class="main" style="background:#9333ea;" onclick="calculateLove()">Try Again 🔄</button>
+    <button class="main" style="background:#22c55e;" onclick="shareLove()">Share Result 📤</button>
+  </div>
+
+  <div class="card">
+    <h2>🎲 Love Fortune</h2>
+    <p id="fortune">Press button for your love fortune...</p>
+    <button class="main" style="background:#f97316;" onclick="newFortune()">Get My Fortune 🔮</button>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Top Couples in Homa Bay</h2>
+    <p>1. Phill Code ❤️ Achieng — 99%<br>
+       2. Otis ❤️ Atieno — 95%<br>
+       3. Kevin ❤️ Mary — 88%<br>
+       4. You ❤️ Your Crush — ???</p>
+    <p style="margin-top:8px; color:#666;">Will you be #1? Try the calculator!</p>
+  </div>
+</section>
+
+<footer style="padding:20px; color:white; opacity:0.9;">© 2026 Phill Code Love | YNWA + Love Forever ❤️</footer>
+
+<script>
+let myLove = 0;
+function calculateLove() {
+  let n1 = document.getElementById("name1").value.trim() || "You";
+  let n2 = document.getElementById("name2").value.trim() || "Crush";
+  if (n1.toLowerCase().includes("phill") || n2.toLowerCase().includes("phill")) {
+    myLove = 99;
+  } else {
+    // Fun but stable: same names = same result
+    let combined = (n1 + n2).toLowerCase();
+    let sum = 0;
+    for (let i=0; i<combined.length; i++) sum += combined.charCodeAt(i);
+    myLove = (sum % 71) + 30; // 30% to 100%
+  }
+  document.getElementById("result").style.display = "block";
+  document.getElementById("coupleNames").innerHTML = n1 + " ❤️ " + n2;
+  document.getElementById("percent").innerHTML = myLove + "%";
+  document.getElementById("bar").style.width = myLove + "%";
+  let msg = "", advice = "";
+  if (myLove >= 90) { msg = "🔥 SOULMATES! You are meant to be! MARRY NOW! 💍"; advice = "Go tell them today! Don't waste time!"; }
+  else if (myLove >= 70) { msg = "❤️ TRUE LOVE! Very strong! Keep going!"; advice = "Text them: Hi, how are you? 😊"; }
+  else if (myLove >= 50) { msg = "💕 Good Match! With effort it can work!"; advice = "Be kind, be funny, be yourself!"; }
+  else if (myLove >= 35) { msg = "😅 Hmm... Friendship first?"; advice = "Start as friends, love can grow!"; }
+  else { msg = "😂 Bro... Maybe just friends?"; advice = "Don't give up! There are many fish in Lake Victoria! 🐟"; }
+  document.getElementById("message").innerHTML = msg;
+  document.getElementById("advice").innerHTML = advice;
+  document.getElementById("result").scrollIntoView({behavior:'smooth'});
+}
+let fortunes = [
+  "🔮 Your crush is thinking about you right now!",
+  "🔮 Someone in Homa Bay likes you! Guess who? 😊",
+  "🔮 This week, you will smile because of love!",
+  "🔮 Don't be shy. Say Hi! Your love story starts with Hi!",
+  "🔮 Liverpool will win AND your crush will say Yes! 🔴❤️",
+  "🔮 Your future wife/husband is from Luo Nation! ❤️"
+];
+function newFortune() { document.getElementById("fortune").innerHTML = fortunes[Math.floor(Math.random()*fortunes.length)]; }
+function shareLove() {
+  let n1 = document.getElementById("name1").value || "You";
+  let n2 = document.getElementById("name2").value || "Crush";
+  alert("Share this: " + n1 + " ❤️ " + n2 + " = " + myLove + "% Love! Made by Phill Code 💘");
+}
+</script>
+
+</body>
+</html>
